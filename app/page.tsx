@@ -11,52 +11,11 @@ import {
   MessageCircle,
   Moon,
   Phone,
-  ScanFace,
   ShieldCheck,
   Sparkles,
   Sun,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-
-function CountUp({ value, suffix, duration = 1600 }: { value: number; suffix: string; duration?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
-  const started = useRef(false);
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    if (reduceMotion) {
-      setDisplay(value);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0].isIntersecting || started.current) return;
-        started.current = true;
-        const start = performance.now();
-        const tick = (now: number) => {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setDisplay(Math.round(value * eased));
-          if (progress < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [value, duration, reduceMotion]);
-
-  return (
-    <span ref={ref}>
-      {display.toLocaleString("en-US")}
-      {suffix}
-    </span>
-  );
-}
+import { useEffect, useMemo, useState } from "react";
 
 type Lang = "en" | "ar";
 
@@ -94,7 +53,7 @@ const instagramAccounts = [
 
 const copy = {
   en: {
-    nav: ["Home", "Services", "Doctors", "Gallery", "Booking", "Contact"],
+    nav: ["Home", "Services", "Doctors", "Booking", "Contact"],
     heroTitle: "Your Beauty, Advanced Medical Care",
     heroText:
       "A premier destination for plastic surgery, reconstructive procedures, advanced dermatology, laser treatments, and skin & body care — where medical expertise meets confidence and beauty.",
@@ -111,30 +70,22 @@ const copy = {
     aboutTitle: "About the Clinic",
     aboutText:
       "At Al Taqi Clinic, we combine medical expertise, advanced technology, and premium care to provide a comprehensive experience in dermatology, laser treatments, surgical and non-surgical aesthetics. Our medical team follows the latest international standards to deliver safe, natural, and noticeable.",
-    counters: ["Happy Patients", "Years Experience", "Treatments Completed"],
     pathwayTitle: "The Ultimate Beauty",
     pathway: [
-      "AI Skin Assessment & Medical Mapping",
+      "Skin Assessment & Medical Mapping",
       "Consultant Diagnosis & Personalized Plan",
       "Precision Treatment Session",
       "Smart Follow-up and Maintenance",
     ],
     servicesTitle: "Signature Services",
     doctorTitle: "Featured Specialist",
-    beforeAfterTitle: "Before & After Result Studio",
-    testimonialsTitle: "Patient Experience",
     bookingTitle: "Book Your Appointment",
     bookingSubtitle: "Fast scheduling with WhatsApp, call, or online consultation.",
     blogTitle: "Dermatology Insights",
-    aiTitle: "AI Skin Analysis",
-    aiText:
-      "Upload a photo and receive a preliminary skin analysis score, hydration indicators, and recommended treatment direction before your visit.",
     faqTitle: "Frequently Asked Questions",
     instagramTitle: "Instagram Highlights",
     footerTag:
       "Advanced expertise in dermatology, aesthetics, and specialized care in Kuwait.",
-    offerTitle: "Exclusive May Offer",
-    offerText: "20% off on skin rejuvenation packages this week.",
     close: "Close",
     online: "Online Consultation",
     callNow: "Call Now",
@@ -142,7 +93,7 @@ const copy = {
     submit: "Confirm Appointment",
   },
   ar: {
-    nav: ["الرئيسية", "الخدمات", "الأطباء", "المعرض", "الحجز", "التواصل"],
+    nav: ["الرئيسية", "الخدمات", "الأطباء", "الحجز", "التواصل"],
     heroTitle: "جمالك… بعناية طبية متقدمة",
     heroText:
       "وجهة متخصصة في جراحات التجميل والترميم، والأمراض الجلدية المتقدمة، وعلاجات الليزر، والعناية بالبشرة والجسم — حيث تلتقي الخبرة بالثقة والجمال.",
@@ -152,30 +103,22 @@ const copy = {
     aboutTitle: "عن العيادة",
     aboutText:
       "في مستوصف التقي، نجمع بين الخبرة الطبية، التقنيات الحديثة، والرعاية الراقية لنقدم تجربة متكاملة في الجلدية، الليزر، والتجميل الجراحي وغير الجراحي. يعمل فريقنا الطبي وفق أحدث المعايير العالمية لتحقيق نتائج آمنة، طبيعية، وملموسة.",
-    counters: ["مريض سعيد", "سنوات خبرة", "علاج مكتمل"],
     pathwayTitle: "رحلة الجمال المتكاملة",
     pathway: [
-      "تحليل ذكي للبشرة وتقييم طبي",
+      "تحليل البشرة وتقييم طبي",
       "تشخيص استشاري وخطة مخصصة",
       "جلسة علاج دقيقة",
       "متابعة ذكية واستمرارية النتائج",
     ],
     servicesTitle: "الخدمات المميزة",
     doctorTitle: "الطبيب الاستشاري",
-    beforeAfterTitle: "استوديو قبل وبعد",
-    testimonialsTitle: "تجربة المرضى",
     bookingTitle: "احجز موعدك",
     bookingSubtitle: "جدولة سريعة عبر واتساب أو الاتصال أو الاستشارة الإلكترونية.",
     blogTitle: "مقالات جلدية",
-    aiTitle: "تحليل البشرة بالذكاء الاصطناعي",
-    aiText:
-      "ارفع صورة للبشرة واحصل على تقييم مبدئي للمؤشرات الجلدية وتوصية علاجية قبل زيارتك.",
     faqTitle: "الأسئلة الشائعة",
     instagramTitle: "أحدث منشورات إنستغرام",
     footerTag:
       "خبرة متقدمة في الجلدية والتجميل والعناية المتخصصة في الكويت",
-    offerTitle: "عرض مايو الحصري",
-    offerText: "خصم 20% على باقات تجديد البشرة هذا الأسبوع.",
     close: "إغلاق",
     online: "استشارة أونلاين",
     callNow: "اتصل الآن",
@@ -312,40 +255,7 @@ const faqs = [
   },
 ];
 
-const counterStats = [
-  { value: 48000, suffix: "+" },
-  { value: 17, suffix: "+" },
-  { value: 220000, suffix: "+" },
-];
-
-const offers = [
-  {
-    titleEn: "Hydrafacial Glow Package",
-    titleAr: "باقة الهيدرافيشل للإشراقة",
-    descEn: "3 sessions of deep-cleansing Hydrafacial for instantly radiant skin.",
-    descAr: "ثلاث جلسات هيدرافيشل لتنظيف عميق وإشراقة فورية للبشرة.",
-    badgeEn: "20% OFF",
-    badgeAr: "خصم 20%",
-  },
-  {
-    titleEn: "Laser Full-Body Program",
-    titleAr: "برنامج الليزر للجسم كامل",
-    descEn: "6-session full-body laser hair removal with a free consultation.",
-    descAr: "ست جلسات ليزر لإزالة الشعر للجسم كامل مع استشارة مجانية.",
-    badgeEn: "FREE CONSULT",
-    badgeAr: "استشارة مجانية",
-  },
-  {
-    titleEn: "Anti-Aging Signature Plan",
-    titleAr: "خطة مكافحة التجاعيد المميزة",
-    descEn: "Botox + skin booster combo designed by our consultants.",
-    descAr: "بوتكس مع معزز للبشرة بخطة يصممها استشاريونا.",
-    badgeEn: "LIMITED",
-    badgeAr: "لفترة محدودة",
-  },
-];
-
-const navAnchors = ["home", "services", "doctors", "gallery", "booking", "contact"];
+const navAnchors = ["home", "services", "doctors", "booking", "contact"];
 const clinicLocation = "T tower, Sharhabil Bin Hasanah St, مقابل 30000, Kuwait";
 const clinicCoordinates = "29.3245213,48.0118032";
 const mapsDirectionsUrl = "https://maps.app.goo.gl/T4fYJDhiRpvdwsy99";
@@ -354,9 +264,7 @@ export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [isLoading, setIsLoading] = useState(true);
-  const [beforeAfter, setBeforeAfter] = useState(52);
   const [heroIndex, setHeroIndex] = useState(0);
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [cursorVisible, setCursorVisible] = useState(false);
   const [booking, setBooking] = useState({ name: "", phone: "", date: "", time: "", note: "" });
@@ -421,33 +329,6 @@ export default function Home() {
     []
   );
 
-  const testimonials = useMemo(
-    () => [
-      {
-        name: "Sarah M.",
-        text:
-          lang === "en"
-            ? "The clinic is elegant and the doctor gave a very clear treatment roadmap. My pigmentation improved in 6 weeks."
-            : "العيادة راقية والطبيبة قدمت خطة علاج واضحة جدا. تحسن التصبغ لدي خلال 6 أسابيع.",
-      },
-      {
-        name: "Ahmad A.",
-        text:
-          lang === "en"
-            ? "Best laser experience in Kuwait. Professional team, luxury environment, and visible results."
-            : "أفضل تجربة ليزر في الكويت. فريق احترافي وبيئة فاخرة ونتائج واضحة.",
-      },
-      {
-        name: "Noura K.",
-        text:
-          lang === "en"
-            ? "The online consultation and follow-up reminders made everything easy. Highly recommended."
-            : "الاستشارة الإلكترونية والمتابعة الذكية جعلت كل شيء سهلا. أنصح بها بشدة.",
-      },
-    ],
-    [lang]
-  );
-
   useEffect(() => {
     const root = document.documentElement;
     root.lang = lang;
@@ -497,21 +378,12 @@ export default function Home() {
           setHeroIndex((prev) => (prev + 1) % heroImages.length);
         }, 3800);
 
-    const reviewTimer = shouldReduceMotion
-      ? null
-      : window.setInterval(() => {
-          setTestimonialIndex((prev) => (prev + 1) % testimonials.length);
-        }, 4300);
-
     return () => {
       if (heroTimer) {
         window.clearInterval(heroTimer);
       }
-      if (reviewTimer) {
-        window.clearInterval(reviewTimer);
-      }
     };
-  }, [testimonials.length, shouldReduceMotion]);
+  }, [shouldReduceMotion]);
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden">
@@ -726,16 +598,6 @@ export default function Home() {
                 : "معيار جديد للجمال والرعاية الطبية المتقدمة في الكويت."}
             </h2>
             <p className="max-w-xl text-[var(--muted)]">{t.aboutText}</p>
-            <div className="grid grid-cols-3 gap-3">
-              {counterStats.map((stat, idx) => (
-                <motion.div key={idx} whileHover={{ y: -3 }} className="glass rounded-2xl p-3 text-center">
-                  <p className="phone-ltr text-2xl font-semibold text-[var(--gold)]">
-                    <CountUp value={stat.value} suffix={stat.suffix} />
-                  </p>
-                  <p className="text-xs text-[var(--muted)]">{t.counters[idx]}</p>
-                </motion.div>
-              ))}
-            </div>
           </motion.div>
 
           <motion.div className="grid h-[420px] grid-cols-2 gap-3 sm:h-[500px] lg:h-[540px]" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
@@ -808,32 +670,6 @@ export default function Home() {
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>
-              </motion.article>
-            ))}
-          </div>
-        </section>
-
-        <section id="offers" className="glass section-gradient rounded-3xl p-6">
-          <p className="eyebrow mb-2">{lang === "en" ? "Limited Time" : "لفترة محدودة"}</p>
-          <h2 className="mb-6 text-4xl">{lang === "en" ? "Special Offers" : "العروض الخاصة"}</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {offers.map((offer) => (
-              <motion.article
-                key={offer.titleEn}
-                whileHover={{ y: -5 }}
-                transition={{ type: "spring", stiffness: 180, damping: 14 }}
-                className="luxury-border relative flex h-full flex-col rounded-2xl p-5"
-              >
-                <span className="gold-btn absolute -top-3 inline-flex rounded-full px-3 py-1 text-[0.68rem] font-bold tracking-[0.14em] ltr:right-4 rtl:left-4">
-                  {lang === "en" ? offer.badgeEn : offer.badgeAr}
-                </span>
-                <Sparkles className="mb-3 text-[var(--gold)]" size={20} />
-                <h3 className="text-xl">{lang === "en" ? offer.titleEn : offer.titleAr}</h3>
-                <p className="mt-2 flex-1 text-sm text-[var(--muted)]">{lang === "en" ? offer.descEn : offer.descAr}</p>
-                <a href="#booking" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--gold)]">
-                  {lang === "en" ? "Claim Offer" : "احصل على العرض"}
-                  <ArrowUpRight size={15} />
-                </a>
               </motion.article>
             ))}
           </div>
@@ -915,61 +751,6 @@ export default function Home() {
                 </p>
               </div>
             </aside>
-          </div>
-        </section>
-
-        <section id="gallery" className="glass rounded-3xl p-6">
-          <p className="eyebrow mb-2">{lang === "en" ? "Real Results" : "نتائج حقيقية"}</p>
-          <h2 className="mb-5 text-4xl">{t.beforeAfterTitle}</h2>
-          <div className="relative overflow-hidden rounded-2xl">
-            <Image src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1800&q=80" alt="Before treatment" width={1800} height={900} className="h-[420px] w-full object-cover" />
-            <div className="pointer-events-none absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${beforeAfter}%` }}>
-              <Image src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1800&q=80" alt="After treatment" width={1800} height={900} className="h-[420px] w-full object-cover" />
-            </div>
-            <div className="pointer-events-none absolute inset-y-0" style={{ left: `calc(${beforeAfter}% - 1px)` }}>
-              <div className="h-full w-[2px] bg-white/90" />
-            </div>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              value={beforeAfter}
-              onChange={(e) => setBeforeAfter(Number(e.target.value))}
-              className="absolute bottom-4 left-1/2 w-[70%] -translate-x-1/2"
-              aria-label="Before after slider"
-            />
-          </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-5">
-            {galleryImages.map((image) => (
-              <div key={image} className="zoom-media rounded-xl">
-                <Image src={image} alt="Aesthetic result" width={320} height={220} className="h-24 w-full rounded-xl object-cover" />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="grid gap-4 lg:grid-cols-2" id="testimonials">
-          <div className="glass rounded-3xl p-6">
-            <h2 className="text-4xl">{t.testimonialsTitle}</h2>
-            <AnimatePresence mode="wait">
-              <motion.article
-                key={testimonials[testimonialIndex].name}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                className="mt-4 rounded-2xl border border-[var(--line)] bg-white/30 p-4"
-              >
-                <p className="text-[var(--muted)]">{testimonials[testimonialIndex].text}</p>
-                <p className="mt-3 font-semibold">{testimonials[testimonialIndex].name}</p>
-                <p className="text-sm text-[var(--gold)]">Google Verified Review</p>
-              </motion.article>
-            </AnimatePresence>
-          </div>
-          <div className="glass rounded-3xl p-6">
-            <h3 className="text-2xl">Video Testimonials</h3>
-            <video controls className="mt-4 h-[230px] w-full rounded-2xl object-cover" poster={galleryImages[0]}>
-              <source src="https://cdn.coverr.co/videos/coverr-a-woman-smiles-while-getting-a-facial-treatment-1646/1080p.mp4" type="video/mp4" />
-            </video>
           </div>
         </section>
 
@@ -1060,22 +841,6 @@ export default function Home() {
               <ArrowUpRight size={16} />
             </a>
           </div>
-        </section>
-
-        <section className="grid gap-4 lg:grid-cols-2" id="ai">
-          <div className="glass rounded-3xl p-6">
-            <div className="mb-3 inline-flex rounded-full bg-black/10 px-3 py-1 text-xs uppercase tracking-[0.2em] text-[var(--gold)]">AI</div>
-            <h2 className="text-4xl">{t.aiTitle}</h2>
-            <p className="mt-3 text-[var(--muted)]">{t.aiText}</p>
-            <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-white/35 p-3">
-              <ScanFace className="text-[var(--gold)]" />
-              <div>
-                <p className="font-semibold">Skin Hydration Index: <span className="phone-ltr">78%</span></p>
-                <p className="text-sm text-[var(--muted)]">Suggested: HydraFacial + Pigmentation Protocol</p>
-              </div>
-            </div>
-          </div>
-          <Image src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1500&q=80" alt="AI skin analysis" width={1200} height={760} className="h-full rounded-3xl object-cover" />
         </section>
 
         <section id="blog">
