@@ -15,17 +15,17 @@ export function VisitSteps({ steps }: { steps: string[][] }) {
 
   return (
     <ol ref={list} className="relative mt-8 grid gap-8">
-      <span aria-hidden="true" className="absolute start-[27px] top-7 bottom-10 w-0.5 bg-[#e0a48c]" />
-      <motion.span aria-hidden="true" style={{ scaleY: filled }} className="absolute start-[27px] top-7 bottom-10 w-0.5 origin-top bg-[#a8432b]" />
+      <span aria-hidden="true" className="absolute start-[27px] top-7 bottom-10 w-0.5 bg-border" />
+      <motion.span aria-hidden="true" style={{ scaleY: filled }} className="absolute start-[27px] top-7 bottom-10 w-0.5 origin-top bg-primary" />
       {steps.map(([title, text], i) => {
         const Icon = icons[i];
         return (
           <li key={title}>
             <Reveal delay={i * 0.1} className="relative flex items-start gap-5">
-              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-[#a8432b] text-[#fffaf0]"><Icon size={24} aria-hidden="true" /></span>
+              <span className="grid size-14 shrink-0 place-items-center rounded-full border border-primary bg-background text-primary"><Icon size={24} aria-hidden="true" /></span>
               <span className="pt-1">
                 <span className="block text-xl font-semibold">{title}</span>
-                <span className="block text-[#4f3f37]">{text}</span>
+                <span className="block text-muted-foreground">{text}</span>
               </span>
             </Reveal>
           </li>

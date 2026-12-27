@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope, Tajawal } from "next/font/google";
+import { Italiana, Manrope, Tajawal } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import "./globals.css";
 
-const titleFont = Cormorant_Garamond({
+const titleFont = Italiana({
   variable: "--font-title",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "400",
 });
 
 const bodyFont = Manrope({
@@ -66,7 +66,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${titleFont.variable} ${bodyFont.variable} ${arabicFont.variable} h-full antialiased`}>
+    <html lang="en" data-theme="dark" className={`${titleFont.variable} ${bodyFont.variable} ${arabicFont.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SmoothScroll />
         {children}

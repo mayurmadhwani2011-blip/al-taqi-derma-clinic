@@ -71,15 +71,15 @@ export type Treatment = { id: string; name: Text; text: Text };
 export const departments: {
   id: string;
   name: Text;
-  image?: { src: string; alt: Text };
+  image: { src: string; alt: Text };
   treatments: Treatment[];
 }[] = [
   {
     id: "skin",
     name: { en: "Skin", ar: "البشرة" },
     image: {
-      src: "/services/dermatology-consultation.jpg",
-      alt: { en: "A specialist examining a patient's skin", ar: "مختصة تفحص بشرة مريضة" },
+      src: "/services/hydrafacial.webp",
+      alt: { en: "A Hydrafacial treatment", ar: "جلسة هيدرافيشل" },
     },
     treatments: [
       {
@@ -150,6 +150,10 @@ export const departments: {
   {
     id: "surgery",
     name: { en: "Plastic surgery", ar: "الجراحة التجميلية" },
+    image: {
+      src: "/services/dermatology-consultation.jpg",
+      alt: { en: "A consultation at a clinic", ar: "استشارة في العيادة" },
+    },
     treatments: [
       {
         id: "surgery-consultation",
@@ -233,13 +237,10 @@ export const copy = {
     nav: { services: "Services", doctors: "Doctors", about: "Clinic", contact: "Contact" },
     menu: "Menu",
     language: "العربية",
-    theme: "Switch light or dark",
     title: "Your beauty, advanced medical care",
     intro: "Dermatology, laser, plastic surgery and aesthetics in Kuwait, led by two consultants under one roof.",
     book: "Book a consultation",
     bookShort: "Book",
-    explore: "Tap a point on the portrait to find a treatment.",
-    bookThis: "Book this treatment",
     preview: "Your WhatsApp message",
     seeServices: "See our services",
     heroAlt: "A woman with healthy, clear skin",
@@ -290,13 +291,10 @@ export const copy = {
     nav: { services: "الخدمات", doctors: "الأطباء", about: "العيادة", contact: "التواصل" },
     menu: "القائمة",
     language: "English",
-    theme: "تبديل الوضع الفاتح أو الداكن",
     title: "جمالك… بعناية طبية متقدمة",
     intro: "الجلدية والليزر وجراحة التجميل والعناية التجميلية في الكويت، بإشراف استشاريين اثنين تحت سقف واحد.",
     book: "احجز استشارة",
     bookShort: "احجز",
-    explore: "اضغط على نقطة في الصورة لاكتشاف العلاج.",
-    bookThis: "احجز هذا العلاج",
     preview: "رسالتك في واتساب",
     seeServices: "استعرض الخدمات",
     heroAlt: "امرأة ببشرة صحية وصافية",
